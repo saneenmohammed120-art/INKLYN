@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}Write a Blog | INKLYN{% endblock %}
+
+{% block content %}
+
+<style>
+.create-wrapper {
+    background: #f7f9f8;
+    padding: 55px 15px;
+    min-height: 85vh;
+}
+
+.create-card {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.create-heading {
+    color: #173f35;
+    font-weight: 800;
+}
+
+.create-description {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.form-label {
+    color: #173f35;
+    font-weight: 600;
+}
+
+.create-card input:not([type="checkbox"]):not([type="radio"]),
+.create-card textarea,
+.create-card select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+    margin-top: 7px;
+    margin-bottom: 18px;
+}
+
+.create-card textarea {
+    min-height: 220px;
+    resize: vertical;
+}
+
+.create-card input:focus,
+.create-card textarea:focus,
+.create-card select:focus {
+    outline: none;
+    border-color: #173f35;
+    box-shadow: 0 0 0 3px rgba(23,63,53,0.1);
+}
+
+.submit-btn {
+    background: #173f35;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.submit-btn:hover {
+    background: #245b49;
+    color: white;
+}
+
+.review-note {
+    background: #fff8e6;
+    border-left: 4px solid #d9a441;
+    padding: 15px;
+    border-radius: 7px;
+    color: #765a20;
+    margin-bottom: 25px;
+}
+
+@media(max-width: 576px) {
+    .create-card {
+        padding: 25px 18px;
+    }
+}
+</style>
+
+<div class="create-wrapper">
+
+    <div class="create-card">
+
+        <h1 class="create-heading">Share Your Story</h1>
+
+        <p class="create-description">
+            Every great idea deserves to be shared.
+            Write your story and inspire the INKLYN community.
+        </p>
+
+        <div class="review-note">
+            <strong>Before publishing:</strong>
+            Your blog will be reviewed by our admin team.
+            Once approved, it will appear on the public website.
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <div class="mb-3">
+
+                    <label class="form-label" for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="text-muted d-block">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                <button type="submit" class="submit-btn">
+                    Submit for Review →
+                </button>
+
+                <a href="{% url 'articles:my_blogs' %}"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

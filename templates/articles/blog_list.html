@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block title %}Explore Stories | INKLYN{% endblock %}
+
+{% block content %}
+
+<style>
+.explore-wrapper {
+    background: #f8faf8;
+    min-height: 85vh;
+    padding: 55px 0;
+}
+
+.explore-heading {
+    color: #173f35;
+    font-size: clamp(35px, 5vw, 48px);
+    font-weight: 800;
+}
+
+.explore-description {
+    color: #77827b;
+    margin-top: 12px;
+}
+
+.search-box {
+    max-width: 600px;
+    margin-top: 30px;
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 1px solid #dce5df;
+    border-radius: 10px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #173f35;
+}
+
+.search-box button {
+    background: #173f35;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 23px;
+}
+
+.story-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid #edf0ed;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+
+.story-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.story-placeholder {
+    height: 220px;
+    background: #e9f0eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #668073;
+    font-size: 42px;
+}
+
+.story-body {
+    padding: 24px;
+}
+
+.story-category {
+    color: #b18a45;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.story-title {
+    margin: 12px 0;
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.story-title a {
+    color: #173f35;
+    text-decoration: none;
+}
+
+.story-title a:hover {
+    color: #b18a45;
+}
+
+.story-author {
+    color: #77827b;
+    font-size: 14px;
+}
+
+.story-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid #edf0ed;
+    padding-top: 16px;
+    margin-top: 18px;
+    color: #6d7971;
+    font-size: 12px;
+}
+
+.empty-stories {
+    background: white;
+    border-radius: 15px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+@media(max-width: 576px) {
+    .explore-wrapper {
+        padding: 35px 12px;
+    }
+
+    .search-box button {
+        padding: 10px 15px;
+    }
+}
+</style>
+
+<section class="explore-wrapper">
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+
+        <p class="eyebrow">THE INKLYN JOURNAL</p>
+
+        <h1 class="explore-heading">
+            Explore Stories<span style="color:#b18a45;">.</span>
+        </h1>
+
+        <p class="explore-description">
+            Discover ideas, experiences and stories shared by our community.
+        </p>
+
+        <!-- SEARCH -->
+
+        <form method="get" class="search-box">
+
+            <input
+                type="search"
+                name="q"
+                placeholder="Search stories..."
+                value="{{ request.GET.q|default:'' }}"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+        <!-- BLOG CARDS -->
+
+        <div class="row g-4 mt-4">
+
+            {% for blog in blogs %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="story-card">
+
+                        {% if blog.image %}
+
+                            <img
+                                class="story-image"
+                                src="{{ blog.image.url }}"
+                                alt="{{ blog.title }}"
+                            >
+
+                        {% else %}
+
+                            <div class="story-placeholder">
+                                INKLYN
+                            </div>
+
+                        {% endif %}
+
+                        <div class="story-body">
+
+                            <span class="story-category">
+                                {{ blog.category|default:"Stories" }}
+                            </span>
+
+                            <h2 class="story-title">
+                                <a href="{% url 'articles:detail' blog.pk %}">
+                                    {{ blog.title }}
+                                </a>
+                            </h2>
+
+                            <p class="story-author">
+                                By {{ blog.author.username }}
+                                · {{ blog.created_at|date:"M d, Y" }}
+                            </p>
+
+                            <div class="story-stats">
+                                <span>♡ {{ blog.likes.count }}</span>
+                                <span>◉ {{ blog.views }} views</span>
+                                <span>▤ {{ blog.comments.count }}</span>
+                            </div>
+
+                            <a
+                                href="{% url 'articles:detail' blog.pk %}"
+                                class="btn btn-outline-success btn-sm mt-3"
+                            >
+                                Read Story →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12">
+
+                    <div class="empty-stories">
+
+                        <h3 class="fw-bold">No stories found</h3>
+
+                        <p class="text-muted">
+                            Try another search or check back later.
+                        </p>
+
+                        <a href="{% url 'articles:list' %}"
+                           class="btn btn-success">
+                            View All Stories
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

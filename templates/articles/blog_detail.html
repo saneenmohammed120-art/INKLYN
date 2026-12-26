@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ blog.title }} | INKLYN{% endblock %}
+
+{% block content %}
+
+<style>
+.article-wrapper {
+    background: #fafbf9;
+    padding: 55px 15px;
+}
+
+.article-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.article-category {
+    color: #b18a45;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.article-title {
+    color: #173f35;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.article-author {
+    color: #777;
+    font-size: 15px;
+}
+
+.article-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px 0;
+    margin: 25px 0;
+    border-top: 1px solid #e5e9e5;
+    border-bottom: 1px solid #e5e9e5;
+    color: #52665c;
+}
+
+.article-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin: 20px 0 35px;
+}
+
+.article-content {
+    color: #343e38;
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+    overflow-wrap: anywhere;
+}
+
+.article-actions {
+    padding: 25px 0;
+    border-top: 1px solid #e5e9e5;
+    border-bottom: 1px solid #e5e9e5;
+}
+
+.like-button {
+    border: 1px solid #173f35;
+    color: #173f35;
+    background: white;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+.like-button:hover {
+    background: #173f35;
+    color: white;
+}
+
+.comments-section {
+    margin-top: 45px;
+}
+
+.comments-section h3 {
+    color: #173f35;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.comment-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.comment-card p {
+    margin: 10px 0 0;
+}
+
+.comment-form {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.comment-form textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.comment-form textarea:focus {
+    outline: none;
+    border-color: #173f35;
+}
+
+@media(max-width: 576px) {
+    .article-wrapper {
+        padding-top: 30px;
+    }
+
+    .article-content {
+        font-size: 16px;
+    }
+}
+</style>
+
+<div class="article-wrapper">
+
+    <article class="article-container">
+
+        <!-- ARTICLE HEADER -->
+
+        <div class="article-category">
+            {{ blog.category|default:"STORY" }}
+        </div>
+
+        <h1 class="article-title">
+            {{ blog.title }}
+        </h1>
+
+        <div class="article-author">
+            Written by <strong>{{ blog.author.username }}</strong>
+            &nbsp; · &nbsp;
+            {{ blog.created_at|date:"M d, Y" }}
+        </div>
+
+        <!-- ENGAGEMENT STATISTICS -->
+
+        <div class="article-stats">
+            <span>◉ {{ blog.views }} Views</span>
+            <span>♡ {{ blog.likes.count }} Likes</span>
+            <span>▤ {{ blog.comments.count }} Comments</span>
+        </div>
+
+        <!-- FEATURED IMAGE -->
+
+        {% if blog.image %}
+            <img
+                class="article-image"
+                src="{{ blog.image.url }}"
+                alt="{{ blog.title }}"
+            >
+        {% endif %}
+
+        <!-- ARTICLE CONTENT -->
+
+        <div class="article-content">
+            {{ blog.content|linebreaks }}
+        </div>
+
+        <!-- LIKE BUTTON -->
+
+        <div class="article-actions">
+
+            {% if user.is_authenticated %}
+
+                <form method="post"
+                      action="{% url 'articles:like' blog.pk %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="like-button">
+                        {% if liked %}
+                            ♥ Unlike
+                        {% else %}
+                            ♡ Like this story
+                        {% endif %}
+
+                        · {{ blog.likes.count }}
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'accounts:login' %}"
+                   class="btn btn-outline-success">
+                    Login to Like This Story
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <!-- COMMENTS -->
+
+        <section class="comments-section">
+
+            <h3>
+                Reader Comments ({{ blog.comments.count }})
+            </h3>
+
+            {% for comment in blog.comments.all %}
+
+                <div class="comment-card">
+
+                    <strong>{{ comment.user.username }}</strong>
+
+                    <small class="text-muted">
+                        · {{ comment.created_at|date:"M d, Y H:i" }}
+                    </small>
+
+                    <p>
+                        {{ comment.content|linebreaksbr }}
+                    </p>
+
+                </div>
+
+            {% empty %}
+
+                <p class="text-muted">
+                    No comments yet. Be the first to share your thoughts!
+                </p>
+
+            {% endfor %}
+
+            <!-- COMMENT FORM -->
+
+            {% if user.is_authenticated %}
+
+                <div class="comment-form">
+
+                    <h5 class="fw-bold mb-3">
+                        Leave a Comment
+                    </h5>
+
+                    <form method="post"
+                          action="{% url 'articles:comment' blog.pk %}">
+
+                        {% csrf_token %}
+
+                        {{ comment_form.as_p }}
+
+                        <button type="submit" class="btn btn-success">
+                            Post Comment
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-light mt-4">
+                    <a href="{% url 'accounts:login' %}">
+                        Login
+                    </a>
+                    to join the conversation.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </article>
+
+</div>
+
+{% endblock %}

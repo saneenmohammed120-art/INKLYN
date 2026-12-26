@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block title %}Pending Blogs | INKLYN Admin{% endblock %}
+
+{% block content %}
+
+<style>
+.pending-wrapper {
+    padding: 40px 0;
+    min-height: 80vh;
+    background: #f7f9f8;
+}
+
+.pending-heading {
+    color: #173f35;
+    font-weight: 800;
+}
+
+.blog-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    transition: 0.25s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.blog-card h4 {
+    color: #173f35;
+    font-weight: 700;
+}
+
+.blog-meta {
+    color: #78857d;
+    font-size: 14px;
+}
+
+.blog-content {
+    color: #45554c;
+    line-height: 1.8;
+}
+
+.pending-badge {
+    background: #fff0c2;
+    color: #805b00;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media(max-width: 576px) {
+    .blog-card {
+        padding: 18px;
+    }
+}
+</style>
+
+<div class="container pending-wrapper">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <p class="text-uppercase small fw-bold text-success mb-2">
+                INKLYN ADMINISTRATION
+            </p>
+
+            <h2 class="pending-heading">
+                Pending Blog Approvals
+            </h2>
+
+            <p class="text-muted">
+                Review, edit, approve or reject submitted blogs.
+            </p>
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}"
+           class="btn btn-outline-success">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- BLOG LIST -->
+
+    {% for blog in blogs %}
+
+    <div class="blog-card">
+
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+
+            <div>
+                <h4>{{ blog.title }}</h4>
+
+                <div class="blog-meta">
+                    Author: <strong>{{ blog.author.username }}</strong>
+                    &nbsp; · &nbsp;
+                    Category: {{ blog.category|default:"Uncategorized" }}
+                    &nbsp; · &nbsp;
+                    {{ blog.created_at|date:"d M Y" }}
+                </div>
+            </div>
+
+            <span class="pending-badge">
+                PENDING REVIEW
+            </span>
+
+        </div>
+
+        <hr>
+
+        <!-- BLOG CONTENT -->
+
+        <div class="blog-content mb-4">
+            {{ blog.content|truncatewords:70|linebreaks }}
+        </div>
+
+        {% if blog.image %}
+            <div class="mb-3">
+                <img src="{{ blog.image.url }}"
+                     alt="{{ blog.title }}"
+                     style="max-width: 220px; max-height: 150px; object-fit: cover; border-radius: 10px;">
+            </div>
+        {% endif %}
+
+        <hr>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="action-buttons">
+
+            <a href="{% url 'admin_edit_blog' blog.id %}"
+               class="btn btn-outline-primary">
+                ✏ Edit Blog
+            </a>
+
+            <form method="post"
+                  action="{% url 'approve_blog' blog.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="btn btn-success">
+                    ✓ Approve
+                </button>
+
+            </form>
+
+            <form method="post"
+                  action="{% url 'reject_blog' blog.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="btn btn-danger"
+                        onclick="return confirm('Are you sure you want to reject this blog?');">
+                    ✕ Reject
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="alert alert-success text-center p-4">
+        <h5>All caught up!</h5>
+        <p class="mb-0">
+            No pending blogs available. All submissions have been reviewed.
+        </p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

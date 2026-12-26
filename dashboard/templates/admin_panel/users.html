@@ -1,0 +1,184 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Manage Users | INKLYN Admin{% endblock %}
+
+{% block content %}
+
+<style>
+.users-wrapper {
+    background: #f7f9f8;
+    min-height: 80vh;
+    padding: 40px 0;
+}
+.users-heading {
+    color: #173f35;
+    font-weight: 800;
+}
+.users-card {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+.users-table th {
+    background: #173f35;
+    color: white;
+    white-space: nowrap;
+}
+.users-table td, .users-table th {
+    padding: 15px;
+    vertical-align: middle;
+}
+</style>
+
+<div class="container users-wrapper">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <p class="text-success fw-bold small">INKLYN ADMINISTRATION</p>
+            <h2 class="users-heading">User Management</h2>
+            <p class="text-muted">View and manage registered users.</p>
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-success">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="users-card mb-4">
+        <form method="GET" class="row g-2">
+            <div class="col-md-9">
+                <input type="text"
+                       name="q"
+                       class="form-control"
+                       placeholder="Search username or email..."
+                       value="{{ search_query }}">
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button class="btn btn-success w-100" type="submit">
+                    Search
+                </button>
+
+                <a href="{% url 'manage_users' %}"
+                   class="btn btn-outline-secondary">
+                    Reset
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="users-card table-responsive">
+
+        <table class="table table-hover users-table">
+
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Full Name</th>
+                    <th>Date Joined</th>
+                    <th>Last Login</th>
+                    <th>Account Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in users %}
+                <tr>
+                    <td><strong>{{ user.username }}</strong></td>
+
+                    <td>{{ user.email|default:"Not provided" }}</td>
+
+                    <td>{{ user.get_full_name|default:"Not provided" }}</td>
+
+                    <td>{{ user.date_joined|date:"d M Y" }}</td>
+
+                    <td>
+                        {% if user.last_login %}
+                            {{ user.last_login|date:"M d, Y H:i" }}
+                        {% else %}
+                            Never
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if user.is_superuser %}
+                            Administrator
+                        {% elif user.is_staff %}
+                            Staff
+                        {% else %}
+                            Member
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if user.is_active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if not user.is_staff and not user.is_superuser %}
+
+                            <form method="POST"
+                                  action="{% url 'toggle_user_status' user.id %}"
+                                  class="mb-2">
+                                {% csrf_token %}
+
+                                {% if user.is_active %}
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        Deactivate
+                                    </button>
+                                {% else %}
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        Activate
+                                    </button>
+                                {% endif %}
+                            </form>
+
+                            <form method="POST"
+                                  action="{% url 'delete_user' user.id %}"
+                                  onsubmit="return confirm('Permanently delete this user and their associated content?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </button>
+                            </form>
+
+                        {% else %}
+                            <span class="text-muted">Protected</span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center py-4">
+                        No users found.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <p class="text-muted mb-0">
+            Total matching users: <strong>{{ users|length }}</strong>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+
+{% block title %}INKLYN — Stories Worth Sharing{% endblock %}
+
+{% block content %}
+
+\<style> .home-hero {     background: #173f35;     color: white;     padding: 100px 0;     position: relative;     overflow: hidden; }  .home-hero h1 {     font-size: clamp(42px, 7vw, 76px);     font-weight: 850;     line-height: 1.1; }  .home-hero h1 em {     color: #d7b36a;     font-family: Georgia, serif; }  .home-hero p {     color: #d4e0d9;     max-width: 570px;     font-size: 18px;     line-height: 1.8; }  .hero-label {     color: #d7b36a;     letter-spacing: 4px;     font-size: 12px;     font-weight: 800; }  .hero-circle {     position: absolute;     width: 350px;     height: 350px;     border: 1px solid rgba(255,255,255,.12);     border-radius: 50%;     right: -80px;     top: 40px; }  .hero-circle\:before {     content: "";     position: absolute;     inset: 35px;     border: 1px solid rgba(255,255,255,.12);     border-radius: 50%; }  .hero-button {     background: #d7b36a;     color: #173f35;     padding: 13px 28px;     border-radius: 7px;     font-weight: 700;     text-decoration: none;     display: inline-block; }  .hero-button\:hover {     background: white;     color: #173f35; }  .home-section {     padding: 75px 0;     background: #f8faf8; }  .section-heading {     color: #173f35;     font-weight: 800;     font-size: 32px; }  .section-description {     color: #7b857e; }  .home-story-card {     background: white;     border-radius: 15px;     overflow: hidden;     height: 100%;     border: 1px solid #edf0ed;     transition: .25s ease; }  .home-story-card\:hover {     transform: translateY(-6px);     box-shadow: 0 12px 30px rgba(0,0,0,.08); }  .home-story-image {     width: 100%;     height: 220px;     object-fit: cover; }  .home-placeholder {     height: 220px;     background: #e6eee8;     display: flex;     align-items: center;     justify-content: center;     color: #173f35;     font-size: 28px;     font-weight: 800; }  .home-story-body {     padding: 24px; }  .home-category {     color: #b18a45;     font-size: 12px;     font-weight: 800;     letter-spacing: 2px;     text-transform: uppercase; }  .home-story-title {     font-size: 21px;     font-weight: 750;     margin: 12px 0; }  .home-story-title a {     color: #173f35;     text-decoration: none; }  .home-story-title a\:hover {     color: #b18a45; }  .home-meta {     color: #7b857e;     font-size: 13px; }  .home-stats {     border-top: 1px solid #edf0ed;     padding-top: 15px;     margin-top: 18px;     color: #718077;     font-size: 13px; }  .popular-section {     padding: 70px 0;     background: white; }  .popular-item {     padding: 20px;     border-bottom: 1px solid #edf0ed;     display: flex;     justify-content: space-between;     align-items: center;     gap: 15px; }  .popular-item\:last-child {     border-bottom: none; }  .popular-item h5 {     color: #173f35;     font-weight: 700; }  .popular-number {     font-size: 27px;     font-weight: 800;     color: #d7b36a; }  .popular-item a {     text-decoration: none; }  .join-section {     background: #173f35;     color: white;     padding: 75px 20px;     text-align: center; }  .join-section h2 {     font-size: 36px;     font-weight: 800; }  .join-section p {     color: #d4e0d9;     margin: 15px auto 25px; }  @media(max-width: 576px) {     .home-hero {         padding: 75px 0;     }      .hero-circle {         opacity: .4;     }      .home-section,     .popular-section {         padding: 50px 0;     } } </style>
+
+\<!-- HERO SECTION -->
+
+\<section class="home-hero">
+
+```
+<div class="hero-circle"></div>
+
+<div class="container position-relative">
+
+    <span class="hero-label">A PLACE FOR IDEAS</span>
+
+    <h1 class="mt-4">
+        Every story<br>
+        <em>deserves a voice.</em>
+    </h1>
+
+    <p class="mt-4">
+        Discover thoughtful stories, fresh perspectives
+        and ideas worth sharing. Read, create and connect
+        with a community of storytellers.
+    </p>
+
+    <a href="{% url 'articles:list' %}" class="hero-button mt-3">
+        Explore Stories →
+    </a>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'articles:create' %}"
+           class="btn btn-outline-light mt-3 ms-2">
+            Write a Story
+        </a>
+    {% else %}
+        <a href="{% url 'accounts:register' %}"
+           class="btn btn-outline-light mt-3 ms-2">
+            Join INKLYN
+        </a>
+    {% endif %}
+
+</div>
+```
+
+\</section>
+
+\<!-- LATEST STORIES -->
+
+\<section class="home-section">
+
+```
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <p class="home-category">FRESHLY PUBLISHED</p>
+            <h2 class="section-heading">Latest Stories</h2>
+            <p class="section-description">
+                The newest ideas from our community.
+            </p>
+        </div>
+
+        <a href="{% url 'articles:list' %}"
+           class="btn btn-outline-success">
+            View All →
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for blog in blogs %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="home-story-card">
+
+                    {% if blog.image %}
+                        <img src="{{ blog.image.url }}"
+                             class="home-story-image"
+                             alt="{{ blog.title }}">
+                    {% else %}
+                        <div class="home-placeholder">
+                            INKLYN
+                        </div>
+                    {% endif %}
+
+                    <div class="home-story-body">
+
+                        <span class="home-category">
+                            {{ blog.category|default:"Stories" }}
+                        </span>
+
+                        <h3 class="home-story-title">
+                            <a href="{% url 'articles:detail' blog.pk %}">
+                                {{ blog.title }}
+                            </a>
+                        </h3>
+
+                        <p class="home-meta">
+                            By {{ blog.author.username }}
+                            · {{ blog.created_at|date:"M d, Y" }}
+                        </p>
+
+                        <div class="home-stats">
+                            ♡ {{ blog.likes.count }}
+                            &nbsp; · &nbsp;
+                            ◉ {{ blog.views }} views
+                            &nbsp; · &nbsp;
+                            {{ blog.comments.count }} comments
+                        </div>
+
+                        <a href="{% url 'articles:detail' blog.pk %}"
+                           class="btn btn-sm btn-outline-success mt-3">
+                            Read Story →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12 text-center py-5">
+                <h4>No published stories yet.</h4>
+                <p class="text-muted">
+                    Be the first to share your story!
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<!-- POPULAR STORIES -->
+
+\<section class="popular-section">
+
+```
+<div class="container">
+
+    <p class="home-category">COMMUNITY FAVOURITES</p>
+
+    <h2 class="section-heading mb-4">
+        Popular Stories
+    </h2>
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            {% for blog in popular_blogs %}
+
+                <div class="popular-item">
+
+                    <div class="d-flex gap-3 align-items-center">
+
+                        <span class="popular-number">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+
+                        <div>
+                            <a href="{% url 'articles:detail' blog.pk %}">
+                                <h5 class="mb-1">
+                                    {{ blog.title }}
+                                </h5>
+                            </a>
+
+                            <small class="text-muted">
+                                By {{ blog.author.username }}
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted text-nowrap">
+                        ◉ {{ blog.views }} views
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <p class="text-muted">
+                    Popular stories will appear here.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<!-- JOIN SECTION -->
+
+\<section class="join-section">
+
+```
+<div class="container">
+
+    <h2>Your Story Starts Here.</h2>
+
+    <p>
+        Have an idea worth sharing?
+        Become part of the INKLYN community.
+    </p>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'articles:create' %}"
+           class="hero-button">
+            Start Writing →
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'accounts:register' %}"
+           class="hero-button">
+            Join INKLYN →
+        </a>
+
+    {% endif %}
+
+</div>
+```
+
+\</section>
+
+{% endblock %}
+

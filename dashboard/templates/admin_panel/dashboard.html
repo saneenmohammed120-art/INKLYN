@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | INKLYN{% endblock %}
+
+{% block content %}
+
+\<style> .admin-wrapper {     padding: 35px 0;     background: #f7f9f8;     min-height: 85vh; }  .admin-heading {     color: #173f35;     font-weight: 800; }  .admin-sidebar {     background: white;     border-radius: 16px;     padding: 22px;     box-shadow: 0 4px 18px rgba(0,0,0,0.06);     height: 100%; }  .admin-sidebar h5 {     color: #173f35;     font-weight: 800;     margin-bottom: 25px; }  .sidebar-link {     display: block;     padding: 12px 15px;     margin-bottom: 10px;     border-radius: 9px;     text-decoration: none;     color: #35564b;     font-weight: 600;     transition: 0.3s; }  .sidebar-link\:hover {     background: #e8f3ed;     color: #173f35; }  .sidebar-link.active {     background: #173f35;     color: white; }  .stat-card {     border: none;     border-radius: 15px;     padding: 22px;     background: white;     box-shadow: 0 4px 18px rgba(0,0,0,0.06);     height: 100%; }  .stat-card h2 {     font-weight: 800;     color: #173f35;     margin-top: 10px; }  .stat-card p {     color: #777;     margin-bottom: 0; }  .admin-section {     background: white;     padding: 25px;     border-radius: 15px;     box-shadow: 0 4px 18px rgba(0,0,0,0.05);     margin-top: 25px; }  .admin-section h4 {     color: #173f35;     font-weight: 700; }  .table th {     color: #173f35; }  .badge-pending {     background: #fff0c2;     color: #805b00; }  .badge-approved {     background: #d9f5e4;     color: #176b3a; }  .badge-rejected {     background: #ffe0e0;     color: #a32222; }  @media(max-width: 767px) {     .admin-sidebar {         margin-bottom: 20px;     } } </style>
+
+\<div class="container-fluid admin-wrapper">     \<div class="container">         \<div class="row g-4">
+
+```
+        <!-- ADMIN SIDEBAR -->
+        <div class="col-lg-3 col-md-4">
+            <div class="admin-sidebar">
+
+                <h5>INKLYN ADMIN</h5>
+
+                <a href="{% url 'admin_dashboard' %}"
+                   class="sidebar-link active">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'pending_blogs' %}"
+                   class="sidebar-link">
+                    Pending Blogs
+                </a>
+                <a href="{% url 'all_blogs' %}"
+   class="sidebar-link">
+    All Blogs
+</a>
+<a href="{% url 'manage_users' %}"
+   class="sidebar-link">
+    User Management
+</a>
+
+                <a href="{% url 'articles:list' %}"
+                   class="sidebar-link">
+                    View Website
+                </a>
+
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="btn btn-outline-danger w-100 mt-3">
+                        Logout
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD -->
+        <div class="col-lg-9 col-md-8">
+
+            <div class="mb-4">
+                <h2 class="admin-heading">INKLYN Admin Dashboard</h2>
+
+                <p class="text-muted">
+                    Welcome back! Manage your blogging community.
+                </p>
+
+                <a href="{% url 'pending_blogs' %}"
+                   class="btn btn-success">
+                    Review Pending Blogs
+                </a>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="row g-3">
+
+                <div class="col-lg-3 col-6">
+                    <div class="stat-card">
+                        <p>Total Users</p>
+                        <h2>{{ total_users }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <div class="stat-card">
+                        <p>Total Blogs</p>
+                        <h2>{{ total_blogs }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <div class="stat-card">
+                        <p>Pending Blogs</p>
+                        <h2>{{ pending_blogs }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <div class="stat-card">
+                        <p>Approved Blogs</p>
+                        <h2>{{ approved_blogs }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-6">
+                    <div class="stat-card">
+                        <p>Rejected Blogs</p>
+                        <h2>{{ rejected_blogs }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-6">
+                    <div class="stat-card">
+                        <p>Total Likes</p>
+                        <h2>{{ total_likes }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-6">
+                    <div class="stat-card">
+                        <p>Total Comments</p>
+                        <h2>{{ total_comments }}</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RECENT BLOGS -->
+            <div class="admin-section">
+
+                <h4 class="mb-3">Recent Blogs</h4>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Blog Title</th>
+                                <th>Author</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for blog in recent_blogs %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>{{ blog.title }}</strong>
+                                    <br>
+
+                                    <a href="{% url 'admin_edit_blog' blog.id %}"
+                                       class="btn btn-sm btn-outline-success mt-2">
+                                        ✏ Edit
+                                    </a>
+                                </td>
+
+                                <td>{{ blog.author.username }}</td>
+
+                                <td>
+                                    {% if blog.status == 'pending' %}
+                                        <span class="badge badge-pending">Pending</span>
+                                    {% elif blog.status == 'approved' %}
+                                        <span class="badge badge-approved">Approved</span>
+                                    {% else %}
+                                        <span class="badge badge-rejected">Rejected</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ blog.created_at|date:"d M Y" }}</td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    No blogs available.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- POPULAR BLOGS -->
+            <div class="admin-section">
+
+                <h4 class="mb-3">Popular Blogs</h4>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Blog Title</th>
+                                <th>Author</th>
+                                <th>Views</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for blog in popular_blogs %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>{{ blog.title }}</strong>
+                                    <br>
+
+                                    <a href="{% url 'admin_edit_blog' blog.id %}"
+                                       class="btn btn-sm btn-outline-success mt-2">
+                                        ✏ Edit
+                                    </a>
+                                </td>
+
+                                <td>{{ blog.author.username }}</td>
+
+                                <td>{{ blog.views }}</td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="3" class="text-center">
+                                    No popular blogs available.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+```
+
+\</div>
+
+{% endblock %}

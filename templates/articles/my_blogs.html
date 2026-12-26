@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}My Blogs | INKLYN{% endblock %}
+
+{% block content %}
+
+<style>
+.myblogs-wrapper {
+    padding: 50px 0;
+    min-height: 80vh;
+    background: #f7f9f8;
+}
+
+.page-heading {
+    color: #173f35;
+    font-weight: 800;
+}
+
+.blog-stat {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+.blog-stat h3 {
+    color: #173f35;
+    font-weight: 800;
+}
+
+.blog-stat p {
+    color: #777;
+    margin: 0;
+}
+
+.blog-table-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    margin-top: 30px;
+}
+
+.table th {
+    color: #173f35;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.status-pending {
+    background: #fff0c2;
+    color: #805b00;
+}
+
+.status-approved {
+    background: #d9f5e4;
+    color: #176b3a;
+}
+
+.status-rejected {
+    background: #ffe0e0;
+    color: #a32222;
+}
+
+.empty-box {
+    text-align: center;
+    padding: 45px 15px;
+}
+</style>
+
+<div class="container myblogs-wrapper">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h1 class="page-heading">My Blogs</h1>
+            <p class="text-muted">
+                Manage and track all your blog submissions.
+            </p>
+        </div>
+
+        <a href="{% url 'articles:create' %}" class="btn btn-success">
+            + Write a Blog
+        </a>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="blog-stat">
+                <p>Total Blogs</p>
+                <h3>{{ blogs|length }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="blog-stat">
+                <p>Approved Blogs</p>
+                <h3>{{ approved_count }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="blog-stat">
+                <p>Pending Blogs</p>
+                <h3>{{ pending_count }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BLOG TABLE -->
+    <div class="blog-table-card">
+
+        <h4 class="fw-bold mb-4" style="color:#173f35;">
+            Your Submissions
+        </h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Blog Title</th>
+                        <th>Status</th>
+                        <th>Views</th>
+                        <th>Likes</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for blog in blogs %}
+
+                    <tr>
+
+                        <td>
+    <strong>{{ blog.title }}</strong>
+    <br>
+    <a href="{% url 'articles:edit' blog.pk %}"
+       class="btn btn-sm btn-outline-success mt-2">
+        ✏ Edit
+    </a>
+</td>
+
+                        <td>
+                            {% if blog.status == 'pending' %}
+                                <span class="badge status-pending">
+                                    Pending
+                                </span>
+                            {% elif blog.status == 'approved' %}
+                                <span class="badge status-approved">
+                                    Approved
+                                </span>
+                            {% elif blog.status == 'rejected' %}
+                                <span class="badge status-rejected">
+                                    Rejected
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ blog.views }}</td>
+
+                        <td>{{ blog.likes.count }}</td>
+
+                        <td>{{ blog.comments.count }}</td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-box">
+                                <h5>No blogs yet!</h5>
+                                <p class="text-muted">
+                                    Start sharing your stories with the INKLYN community.
+                                </p>
+                                <a href="{% url 'articles:create' %}"
+                                   class="btn btn-success">
+                                    Create Your First Blog
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

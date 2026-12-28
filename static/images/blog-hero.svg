@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#173f35"/>
+      <stop offset="100%" stop-color="#091e1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bg)"/>
+  <circle cx="600" cy="120" r="150" fill="#d5b779" opacity=".12"/>
+  <circle cx="180" cy="420" r="180" fill="#d5b779" opacity=".08"/>
+  <rect x="230" y="75" width="340" height="350" rx="12"
+        fill="#f7f4eb"/>
+  <rect x="260" y="110" width="280" height="12" rx="6"
+        fill="#d5b779"/>
+  <rect x="260" y="150" width="220" height="7" rx="3"
+        fill="#173f35" opacity=".7"/>
+  <rect x="260" y="175" width="250" height="7" rx="3"
+        fill="#173f35" opacity=".4"/>
+  <rect x="260" y="220" width="280" height="125" rx="5"
+        fill="#dce5dc"/>
+  <path d="M280 320 L350 250 L400 295 L450 260 L520 320"
+        fill="none" stroke="#173f35" stroke-width="5"/>
+  <text x="400" y="385" text-anchor="middle"
+        font-family="Georgia" font-size="20" fill="#173f35">
+    STORIES WORTH SHARING
+  </text>
+</svg>

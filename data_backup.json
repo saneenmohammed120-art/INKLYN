@@ -1,0 +1,235 @@
+[
+{
+  "model": "articles.category",
+  "pk": 1,
+  "fields": {
+    "name": "Technology",
+    "description": ""
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 2,
+  "fields": {
+    "name": "Education",
+    "description": ""
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 3,
+  "fields": {
+    "name": "Lifestyle",
+    "description": ""
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 4,
+  "fields": {
+    "name": "Entertainment",
+    "description": ""
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 5,
+  "fields": {
+    "name": "Travel",
+    "description": ""
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 6,
+  "fields": {
+    "name": "Health",
+    "description": ""
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 7,
+  "fields": {
+    "name": "Science",
+    "description": ""
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 8,
+  "fields": {
+    "name": "Literature",
+    "description": ""
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$3edbNzTdoc6IVBfZBIsM8A$qjTvwWFJBos75rU4+TwdkpGUWJFgkJ3bxQ/cscdzxHQ=",
+    "last_login": "2026-12-28T08:56:05.511Z",
+    "is_superuser": true,
+    "username": "saneen",
+    "first_name": "",
+    "last_name": "",
+    "email": "saneenmohammed120@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-25T12:28:41.795Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$vYrDyutMbYL6G0lTSdEDKy$NXutnI2H0dagTjnfJM9TX1Sg9bsPdp3b0ISsnWpK56I=",
+    "last_login": "2026-12-25T12:55:42.451Z",
+    "is_superuser": true,
+    "username": "saneen@123",
+    "first_name": "",
+    "last_name": "",
+    "email": "saneenmohammed120@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-25T12:35:00.130Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$TMtpee3GFi4CMTfkgmJskH$Vaq9HD/6BgVKJK5I2eZpjMLBWX+vKtgbOIZvU+5qqMk=",
+    "last_login": "2026-12-28T08:55:40.794Z",
+    "is_superuser": false,
+    "username": "razwan",
+    "first_name": "",
+    "last_name": "",
+    "email": "saneenmohammed120@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-25T14:24:39.580Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$zZKbFTaFDTfVvX2wAlIhNR$15iemxzRWXLRoXewAMtOjJ5lK33ov7ENBFK0IyOkzMk=",
+    "last_login": "2026-12-28T04:29:23.439Z",
+    "is_superuser": false,
+    "username": "manu",
+    "first_name": "",
+    "last_name": "",
+    "email": "saneenmohammed120@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-25T15:02:47.205Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Hf1cmx81akib8CLUt0s1By$VZ9ztpAi/8qNgAqh+pj1BzWkiJKyWSgLYOnDwHj07SI=",
+    "last_login": "2026-12-26T04:46:14.246Z",
+    "is_superuser": false,
+    "username": "Sahal",
+    "first_name": "",
+    "last_name": "",
+    "email": "saneenmohammed120@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-26T04:46:13.863Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$oNkt1tG7RqiwDdkJUEE7yE$Jzjn9dCY7MJMnZtRNQpSJLJl4DPIg1hIQTs79/T31dA=",
+    "last_login": "2026-12-28T07:10:52.732Z",
+    "is_superuser": false,
+    "username": "shahmil",
+    "first_name": "",
+    "last_name": "",
+    "email": "saneenmohammed120@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-28T06:46:18.010Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "articles.comment",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "saneen"
+    ],
+    "blog": 1,
+    "content": "super",
+    "created_at": "2026-12-25T14:38:31.778Z",
+    "updated_at": "2026-12-25T14:38:31.778Z"
+  }
+},
+{
+  "model": "articles.blog",
+  "pk": 1,
+  "fields": {
+    "author": [
+      "razwan"
+    ],
+    "category": null,
+    "title": "Artificial intelligence in everyday life today",
+    "content": "In 2026, artificial intelligence is no longer something people have to go looking for. It is built into phones, computers, search engines and music apps. Many people now use it without noticing, and some use it without choosing to.\r\nAI in daily life\r\nPhones are the most visible example. Google introduced Gemini Intelligence for Android in May, and Apple began rolling out Siri AI in September. Personal agents, which carry out errands for their users, also arrived this year.\r\nAI works in quieter ways too. It suggests the next word as you type, translates signs through a camera and recommends what to watch or buy. Fitness watches use it to estimate sleep quality and spot irregular heart rhythms.\r\nBenefits and concerns\r\nThe benefits are practical. AI can produce a first draft, answer routine questions and set reminders. Captions, translation and text-to-speech make technology easier to use for many people.\r\nThe concerns are just as real:\r\n• Privacy: wearable devices can record everyday conversations.\r\n• Trust: AI-made images have been used in fraudulent refund requests.\r\n• Children: in December, the US Federal Trade Commission announced a $1 billion settlement with Google over allegations about enabling Gemini for under-13s without proper parental consent.\r\n• Resources: large data centres need huge investment and energy, and have met public opposition.\r\nPeople also want a bigger say. A December Pew survey found that 60% of US adults want more control over how AI is used in their lives.\r\nWhat comes next\r\nThe next question is less about what AI can do and more about who controls it. Some products already let people switch AI features off or run models on their own devices.\r\nAI can save time and open new opportunities, but it still makes mistakes. The sensible approach is to use it as a helper, check important facts and keep human judgment in charge.\r\nSources: Digital Trends, 2026 technology in review · AI in everyday life, Produkto · AI in everyday life, Lenovo",
+    "image": "blog_images/45fef3ea-b3fe-4dce-99c3-7095c6765f9f.png",
+    "status": "approved",
+    "rejection_reason": "",
+    "views": 3,
+    "created_at": "2026-12-25T14:26:36.745Z",
+    "updated_at": "2026-12-26T04:30:00.137Z"
+  }
+},
+{
+  "model": "articles.blog",
+  "pk": 2,
+  "fields": {
+    "author": [
+      "manu"
+    ],
+    "category": null,
+    "title": "More Than a Badge: What Really Makes a Car Premium",
+    "content": "A premium car is not defined by its price tag alone. It is defined by how it makes every journey feel, from the sound of the door closing to the calm inside at highway speed.\r\nComfort you notice on a long drive\r\nThe real test of a premium car is the third hour behind the wheel. Well-shaped seats, a quiet cabin and a suspension that smooths out broken roads leave you less tired. These things rarely stand out in a showroom, but they matter every day.\r\nCraftsmanship in the details\r\nPremium makers spend effort on the things you touch. Buttons click with a solid feel. Panels line up neatly. Materials are chosen to age well, not just to shine on delivery day.\r\nPerformance with composure\r\nPower is only part of the story. A great premium car accelerates smoothly, stops with confidence and stays steady through a bend. It feels effortless rather than dramatic.\r\nTechnology that helps, not distracts\r\nLarge screens and long feature lists are easy to advertise. The better measure is whether they work simply. Driver assistance, clear navigation and sensible controls should reduce your workload. They support an attentive driver and never replace one.\r\nThe cost beyond the showroom\r\nOwnership deserves as much thought as the purchase. Insurance, servicing, tyres and repairs usually cost more for premium cars, and resale value can fall quickly. Before buying, ask for service package prices, check warranty terms and compare a certified pre-owned option.\r\nIs it worth it?\r\nThat depends on what you value. If you spend many hours driving and care about comfort, refinement and design, a premium car can repay you daily. If you mainly want to get from one place to another at low cost, a well-equipped mainstream car may be the wiser choice.\r\nThe finest cars do not simply announce status. They make driving feel easy.\r\nWhat matters most to you in a car: comfort, performance, technology or design?",
+    "image": "blog_images/2020_Porsche_911_Turbo_S_action_front_three_quarter.jpg",
+    "status": "approved",
+    "rejection_reason": "",
+    "views": 2,
+    "created_at": "2026-12-25T15:03:32.985Z",
+    "updated_at": "2026-12-28T04:30:06.068Z"
+  }
+},
+{
+  "model": "articles.blog",
+  "pk": 3,
+  "fields": {
+    "author": [
+      "shahmil"
+    ],
+    "category": 8,
+    "title": "The Vampire Diaries",
+    "content": "#The Vampire Diaries: A World of Love, Darkness and Immortality 🩸\r\n\r\nSome love stories last forever. Some secrets never die. And some monsters have the biggest hearts.\r\n\r\nWhat happens when love, friendship, betrayal, and supernatural mysteries collide in a small town? Welcome to *The Vampire Diaries*, a series that takes viewers into a fascinating world of vampires, witches, werewolves, and unforgettable love stories.\r\n\r\nReleased in 2009, 'The Vampire Diaries' quickly became one of the most popular supernatural drama series. Based on the book series by L. J. Smith, the show takes place in the mysterious town of Mystic Falls, where nothing is ever as normal as it seems.\r\n\r\nThe Story Behind Mystic Falls\r\n\r\nThe story mainly follows Elena Gilbert, a teenage girl trying to rebuild her life after losing her parents in a tragic accident.\r\n\r\nHer world changes when she meets Stefan Salvatore, a mysterious and handsome student who hides a dangerous secret: he is a vampire.\r\n\r\nThings become even more complicated when Stefan's older brother, Damon Salvatore, arrives in town. Unlike Stefan, Damon is unpredictable, dangerous, sarcastic, and often driven by revenge.\r\n\r\nAs the story develops, Elena becomes deeply connected to both brothers, creating one of television's most memorable love triangles.\r\n\r\nBut the series is about much more than romance. Ancient curses, supernatural enemies, family secrets, and unexpected friendships make every season exciting.\r\n\r\nMeet the Unforgettable Characters\r\n\r\n1. Elena Gilbert\r\n\r\nElena is the emotional heart of the series. Her journey from an ordinary teenager to someone deeply involved in the supernatural world is one of the show's central stories.\r\n\r\n2. Damon Salvatore\r\n\r\nDamon is one of the most loved characters in the series. His sarcastic personality, dark humour, mysterious past, and complicated emotions make him unforgettable. Beneath his dangerous behaviour is a character who struggles with love, loyalty, and redemption.\r\n\r\n3. Stefan Salvator\r\nStefan represents the struggle between humanity and the vampire nature. He constantly tries to control his darker instincts and protect the people he loves.\r\n\r\n4. Bonnie Bennett\r\n\r\nBonnie is a powerful witch whose loyalty and courage make her one of the most important characters. Her sacrifices and magical abilities play a major role throughout the series.\r\n\r\n5. Caroline Forbes\r\n\r\nCaroline starts as a somewhat insecure teenager but develops into a confident, strong, and independent character. Her transformation is one of the most impressive character journeys.\r\nWhy Is The Vampire Diaries So Popular?\r\n\r\nThere are several reasons why fans continue to love this series.\r\n\r\n- Unpredictable Storylines:Every season introduces new mysteries, enemies, and unexpected twists.\r\n- Emotional Relationship: The friendships, romances, and family connections make the story meaningful.\r\n- Amazing Characters: Each character has a unique personality, background, and development.\r\n- Supernatural Adventure: Vampires, witches, werewolves, and other supernatural creatures create an exciting fantasy world.\r\n- Memorable Music: The soundtrack adds emotion and atmosphere to some of the show's most unforgettable scenes.\r\n\r\nThe Salvatore Brothers: Stefan vs Damon\r\n\r\nOne of the biggest attractions of the series is the relationship between Stefan and Damon.\r\n\r\nStefan is often seen as the responsible and compassionate brother, while Damon is known for his rebellious and unpredictable nature.\r\n\r\nHowever, as the story progresses, viewers discover that neither brother is entirely good or bad.\r\n\r\nTheir complicated relationship, filled with rivalry, jealousy, sacrifice, and brotherly love, is one of the strongest elements of the show.\r\nIs The Vampire Diaries Worth Watching?\r\n\r\nAbsolutely!\r\n\r\nWith eight seasons, 'The Vampire Diaries' offers a mixture of romance, fantasy, suspense, action, and drama.\r\n\r\nWhether you enjoy supernatural mysteries, emotional love stories, or characters with complicated personalities, this series has something special to offer.\r\n\r\nIt is also a great choice for viewers who enjoy shows that combine teenage drama with dark fantasy.\r\n\r\n Final Thoughts\r\n\r\n'The Vampire Diaries' is more than just a story about vampires. It explores what it means to love, sacrifice, forgive, and remain human even when everything around you is supernatural.\r\n\r\nFrom the mysterious streets of Mystic Falls to the unforgettable journey of the Salvatore brothers, the series leaves viewers with memories that last long after the final episode.\r\n\r\nBecause in Mystic Falls, death is never really the end.\r\n\r\nHave you watched The Vampire Diaries? Who is your favourite character – Damon, Stefan, Elena, Bonnie, or Caroline? Share your thoughts in the comments!",
+    "image": "blog_images/vam.jpeg",
+    "status": "approved",
+    "rejection_reason": "",
+    "views": 0,
+    "created_at": "2026-12-28T06:58:35.002Z",
+    "updated_at": "2026-12-28T07:11:51.283Z"
+  }
+}
+]

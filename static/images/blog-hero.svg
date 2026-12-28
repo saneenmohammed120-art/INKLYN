@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Writing desk with a blog</title>
+  <desc id="description">An illustrated desk with an open notebook, pen, coffee cup, and story cards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173f35"/>
+      <stop offset="1" stop-color="#0e2a24"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#eee6d5"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#071711" flood-opacity=".42"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1330" cy="170" r="230" fill="#d7b36a" opacity=".08"/>
+  <circle cx="1330" cy="170" r="165" fill="none" stroke="#d7b36a" stroke-width="2" opacity=".18"/>
+  <path d="M0 720 C320 620 580 790 860 670 C1120 560 1390 660 1600 540 V900 H0Z" fill="#205246" opacity=".7"/>
+  <g opacity=".15" fill="#d7b36a">
+    <circle cx="145" cy="155" r="5"/><circle cx="220" cy="110" r="3"/>
+    <circle cx="310" cy="205" r="4"/><circle cx="95" cy="290" r="3"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(950 340) rotate(-4)">
+    <rect width="430" height="300" rx="18" fill="#f8f3e7"/>
+    <rect x="24" y="24" width="382" height="252" rx="10" fill="#fff" stroke="#dcd3bf"/>
+    <rect x="54" y="58" width="230" height="18" rx="9" fill="#173f35"/>
+    <rect x="54" y="92" width="322" height="8" rx="4" fill="#d6d0c1"/>
+    <rect x="54" y="116" width="290" height="8" rx="4" fill="#d6d0c1"/>
+    <rect x="54" y="140" width="310" height="8" rx="4" fill="#d6d0c1"/>
+    <rect x="54" y="164" width="190" height="8" rx="4" fill="#d6d0c1"/>
+    <circle cx="354" cy="218" r="32" fill="#d7b36a"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(520 500) rotate(3)">
+    <rect width="620" height="330" rx="28" fill="#cfd6c8"/>
+    <rect x="26" y="22" width="568" height="286" rx="16" fill="url(#paper)"/>
+    <path d="M310 22 V308" stroke="#b8a58a" stroke-width="3"/>
+    <path d="M68 82 H270 M68 126 H270 M68 170 H270 M68 214 H250" stroke="#d5cbb7" stroke-width="8" stroke-linecap="round"/>
+    <path d="M350 82 H550 M350 126 H520 M350 170 H550 M350 214 H470" stroke="#d5cbb7" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(1190 610)">
+    <ellipse cx="95" cy="130" rx="92" ry="24" fill="#071711" opacity=".35"/>
+    <circle cx="95" cy="78" r="82" fill="#f7f1df"/>
+    <circle cx="95" cy="78" r="62" fill="#b78355"/>
+    <circle cx="95" cy="78" r="46" fill="#6d4228"/>
+    <path d="M176 72 C230 70 230 140 174 136" fill="none" stroke="#f7f1df" stroke-width="18"/>
+  </g>
+  <g transform="translate(410 620) rotate(-18)" filter="url(#shadow)">
+    <rect width="26" height="180" rx="13" fill="#d7b36a"/>
+    <rect x="7" y="18" width="12" height="120" rx="6" fill="#f3dfad"/>
+    <path d="M0 180 L13 220 L26 180Z" fill="#173f35"/>
+  </g>
+</svg>
